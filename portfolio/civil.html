@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civil Estimation & Cost Management | Kazi Akeur Rahaman</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="civil.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){}</script>
+</head>
+<body class="civil">
+<a class="back" href="index.html">← Home</a>
+<button id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg class="theme-icon" viewBox="0 0 24 24"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g><path class="moon" d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+
+<main class="wrap">
+  <h1>Civil Estimation &amp; Cost Management</h1>
+  <p class="intro">BOQ preparation, quantity surveying and cost estimating by Kazi Akeur Rahaman, following the Bangladesh PWD format and applicable Schedule of Rates.</p>
+
+  <div class="tabs">
+    <button type="button" class="on" data-tab="work">Estimation Portfolio</button>
+    <button type="button" data-tab="smart">Intelligence</button>
+  </div>
+
+  <section id="work" class="panel on">
+    <div class="grid">
+      <div class="card"><h3>BOQ Preparation</h3><p>Itemised bills in PWD format with clear specifications.</p></div>
+      <div class="card"><h3>Quantity Takeoff</h3><p>Measurement of work item by item from drawings.</p></div>
+      <div class="card"><h3>Cost Estimation</h3><p>Estimates based on the PWD Schedule of Rates.</p></div>
+      <div class="card"><h3>Material Quantities</h3><p>Cement, sand, aggregate, brick and steel requirements.</p></div>
+      <div class="card"><h3>Budget Preparation</h3><p>Construction budgets arranged by work stage.</p></div>
+      <div class="card"><h3>Cost Analysis</h3><p>Comparison of options, materials and specifications.</p></div>
+      <div class="card"><h3>Structural Estimation</h3><p>Foundations, columns, beams and slabs.</p></div>
+      <div class="card"><h3>MEP Estimation</h3><p>Electrical, plumbing and mechanical services.</p></div>
+    </div>
+
+    <h2>BOQ format <small>Recreated sample, not a real project</small></h2>
+    <div class="scroll"><table>
+      <tr><th>SL</th><th>PWD Ref.</th><th>Description of item</th><th>Unit</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+      <tr><td>1</td><td>—</td><td>Earthwork in excavation for foundation</td><td>cft</td><td>450</td><td class="hide">00000</td><td class="hide">000000</td></tr>
+      <tr><td>2</td><td>—</td><td>Brick flat soling under footing</td><td>sft</td><td>100</td><td class="hide">00000</td><td class="hide">000000</td></tr>
+      <tr><td>3</td><td>—</td><td>RCC work in footing, 1:1.5:3</td><td>cft</td><td>100</td><td class="hide">00000</td><td class="hide">000000</td></tr>
+    </table></div>
+
+    <h2>From drawing to material <small>Sample footing</small></h2>
+    <div class="grid two">
+      <div class="card">
+        <svg class="draw" viewBox="0 0 260 170" role="img" aria-label="Footing 5 by 5 by 1 feet">
+          <path d="M40 80L130 40L220 80L130 120ZM40 80v28l90 40 90-40V80M130 120v28"/>
+          <text x="55" y="145">5'-0"</text><text x="172" y="145">5'-0"</text><text x="227" y="98">1'</text>
+        </svg>
+        <p>4 footings × 5 × 5 × 1 = <b>100 cft</b></p>
+      </div>
+      <div class="card">
+        <h3>Material analysis (1:1.5:3)</h3>
+        <p>Cement: <b>22.4 bags</b></p><i style="--w:25%"></i>
+        <p>Sand: <b>42 cft</b></p><i style="--w:50%"></i>
+        <p>Stone chips: <b>84 cft</b></p><i style="--w:100%"></i>
+      </div>
+    </div>
+
+    <h2>Estimation workflow</h2>
+    <ol class="flow"><li>Drawing review</li><li>Quantity takeoff</li><li>Rate analysis</li><li>BOQ preparation</li><li>Budget and checking</li></ol>
+  </section>
+
+  <section id="smart" class="panel">
+    <div class="grid two">
+      <form id="form" class="card">
+        <label>Total building area, all floors (sq ft)<input id="area" type="number" min="200" max="1000000" value="3000" required></label>
+        <label>Number of floors<input id="floors" type="number" min="1" max="40" step="1" value="3" required></label>
+        <label>Building type<select id="type"><option>Residential</option><option>Commercial</option></select></label>
+        <label>Construction standard<select id="level"><option>Basic</option><option selected>Standard</option><option>Premium</option></select></label>
+        <button class="btn">Calculate estimate</button>
+      </form>
+      <div class="card" aria-live="polite">
+        <p>Approximate total cost</p>
+        <div id="total" class="big"></div>
+        <p id="rate"></p>
+        <p id="range"></p>
+        <div id="bars"></div>
+        <p id="about"></p>
+      </div>
+    </div>
+    <p class="note"><b>Assumptions:</b> <span id="assume"></span></p>
+    <p class="note">Please note: This is an AI-assisted preliminary cost estimate based on the information provided. Actual construction costs may vary depending on architectural design, structural requirements, soil conditions, material specifications, location, finishing standards, and market rates. This estimate is intended for initial budgeting purposes only and is not a substitute for a detailed professional BOQ and cost estimation.</p>
+    <div class="card cta">
+      <h3>Need a More Accurate Construction Estimate?</h3>
+      <p>For a detailed and reliable construction cost estimation, including professional BOQ preparation following the Bangladesh PWD Schedule of Rates, contact me for a project-specific assessment.</p>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+  </section>
+
+  
+</main>
+<script src="civil.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

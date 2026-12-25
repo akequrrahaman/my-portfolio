@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanical Design Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<section id="viewer">
+ <h1>Mechanical Design Works</h1>
+ <div id="compare">
+  <div id="v3d" class="layer"></div>
+  <div id="v2d" class="layer"><img id="drawing" alt="Technical drawing" draggable="false"><nav id="views"></nav></div>
+  <div id="divider"><button id="handle" aria-label="Drag to compare 3D and 2D. Arrow keys also work.">‹›</button></div>
+ </div>
+ <footer><button data-split="100">      </button><button data-split="0"></button></footer>
+</section>
+<section id="parts" tabindex="0">
+ <header>Different part design</header>
+ <div id="info" aria-live="polite"><h2></h2><p></p><dl></dl></div>
+ <div id="stack"></div>
+ <div class="arrows"><button id="prev" aria-label="Previous part">‹</button><button id="next" aria-label="Next part">›</button></div>
+</section>
+<section id="assembly">
+ <header>Assemble</header>
+ <div id="astage"></div>
+ <aside id="tray" hidden></aside>
+ <p id="picked" aria-live="polite"></p>
+ <div id="mine" class="tools"><select id="pick" aria-label="Assembly"></select><button id="explode">Explode</button><button id="play">Play</button><button id="pause">Pause</button><button id="reset">Reset assembly</button></div>
+ <div id="build" class="tools" hidden><button data-rot="x">Turn X</button><button data-rot="y">Turn Y</button><button data-rot="z">Turn Z</button><button data-lift="0.25">Raise</button><button data-lift="-0.25">Lower</button><button id="remove">Remove</button><button id="clear">Reset all</button><label><input type="checkbox" id="snap" checked> Snap</label></div>
+ <footer><button class="tab on" data-mode="mine">My Assembly</button><button class="tab" data-mode="build">Assemble yourself</button></footer>
+</section>
+<script type="module" src="js/main.js"></script>
+</body></html>

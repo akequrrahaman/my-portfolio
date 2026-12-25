@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Kazi Akequr Rahaman</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--line:#d9d9d9;--accent:#b5472b}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:300 18px/1.65 Jost,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 6vw}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;padding-block:24px;border-bottom:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:center;padding-block:80px}
+h1{font-weight:300;font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.05;margin-bottom:24px}
+h2{font-weight:400;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:16px;margin:70px 0 30px}
+h2::after{content:"";flex:1;height:9px;border-inline:1px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat}
+h3{font-weight:500;font-size:1.15rem}
+.photo{display:block;width:100%;height:auto}
+.row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row span{color:#777}
+footer{margin-top:90px;padding-block:40px;border-top:1px solid var(--ink)}
+@media(max-width:700px){.hero,.row{grid-template-columns:1fr}.row{gap:4px}.photo{max-width:320px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← Home</a><span>About me</span></nav>
+
+  <section class="hero">
+    <div>
+      <h1>Kazi Akequr<br>Rahaman</h1>
+      <p>I work at an architectural firm. My work brings together mechanical design, estimation, photography and web design, with one shared idea: keep it clear, measured and simple.</p>
+    </div>
+    <div><img class="photo" src="my.jpg" alt="Kazi Akequr Rahaman" onerror="this.onerror=null;this.src='my.jpeg'"></div>
+  </section>
+
+  <h2>Experience</h2>
+  <div id="experience"></div>
+
+  <h2>Education</h2>
+  <div id="education"></div>
+
+  <footer>
+    <h3>Let’s work together.</h3>
+    <a href="mailto:akequrrahaman90@gmail.com">akequrrahaman90@gmail.com</a><br>
+    <a href="tel:+8801712985149">Phone: +880 1712 985149</a><br>
+    <a href="https://www.linkedin.com/in/kazi-akequr-rahaman-shuvo-a2278223a/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+  </footer>  
+</div>
+
+<script>
+// ADD YOUR DETAILS HERE: ['Years', 'Title', 'Place and short note']
+const experience = [
+  
+    ['2024 – Present', 'Asst. Engineer - Estimation & IT', 'Openhouse Architects & Engineers'],
+    ['November 2023 – January 2024', 'CNC Project Assistant', 'Sylhet Polytechnic Institute'],
+    ['September 2023 – November 2023', 'Mechanical Engineering Intern', 'BITAC (Bangladesh Industrial Technical Assistance Center)'],
+    ['March 2022 – June 2023', 'Teacher & Operational Head (Marketing)', 'Pathshala Learning Academy'],
+    ['April 2020 – June 2022', 'Owner / Entrepreneur', 'Life Saver Online Medical Shop']
+
+
+];
+const education = [
+  ['2024 – Present', 'Asst. Engineer - Estimation & IT', 'Openhouse Architects & Engineers'],
+    ['November 2023 – January 2024', 'CNC Project Assistant', 'Sylhet Polytechnic Institute'],
+    ['September 2023 – November 2023', 'Mechanical Engineering Intern', 'BITAC (Bangladesh Industrial Technical Assistance Center)'],
+    ['March 2022 – June 2023', 'Teacher & Operational Head (Marketing)', 'Pathshala Learning Academy'],
+    ['April 2020 – June 2022', 'Owner / Entrepreneur', 'Life Saver Online Medical Shop']
+];
+
+function fill(id, list) {
+  for (const [years, title, place] of list) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<span>${years}</span><div><h3>${title}</h3><p>${place}</p></div>`;
+    document.getElementById(id).append(row);
+  }
+}
+fill('experience', experience);
+fill('education', education);
+</script>
+</body>
+</html>

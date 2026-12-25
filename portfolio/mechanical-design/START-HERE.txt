@@ -1,0 +1,20 @@
+HOW TO OPEN THE WEBSITE (Windows)
+1. Install Python from python.org (tick "Add Python to PATH").
+2. Unzip the folder.
+3. Double-click start.bat. Keep the black window open.
+
+HOW TO ADD YOUR PART PICTURE
+1. Put your picture in:  assets/images/parts/   (example: gear.png)
+2. Open js/config.js with Notepad.
+3. Change the image line to:  image: 'assets/images/parts/gear.png',
+4. Save. Press Ctrl+F5 in the browser.
+
+HOW TO ADD YOUR 3D MODEL
+1. Put your .glb file in:  assets/models/
+2. In js/config.js, write its path between the quotes:  model: 'assets/models/gear.glb'
+3. Save and press Ctrl+F5.
+
+REMEMBER
+- File names must match exactly. Use no spaces.
+- Do not delete quotes ' or commas ,
+- A SolidWorks file (.sldprt / .sldasm) will not work. It must be .glb

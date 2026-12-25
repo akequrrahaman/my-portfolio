@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kazi Akeur Rahaman | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Applies the saved theme before the page is drawn
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <button id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <g class="sun">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+      </g>
+      <path class="moon" d="M20.3 15.1A8.5 8.5 0 0 1 8.9 3.7 8.5 8.5 0 1 0 20.3 15.1Z"></path>
+    </svg>
+  </button>
+
+  <main>
+    <!-- PHOTO: put your picture in this folder and name it photo.jpg -->
+    <div class="photo">
+      <span class="initials">KAR</span>
+      <img src="my.jpeg" alt="Kazi Akeur Rahaman" onerror="this.remove()">
+    </div>
+
+    <h1>Kazi Akeur Rahaman</h1>
+    <p class="intro">Mechanical design, civil estimation and photography</p>
+
+    <!-- TABS: change the names here. Later, replace # with your page, e.g. mechanical.html -->
+    <nav style="display: flex; flex-wrap: wrap; justify-content: center;">
+      <a href="mechanical-design/index.html">Mechanical Design</a>
+      <a href="civil.html">Civil Estimation</a>
+      <a href="Photo.pdf">Photography</a>
+      <a href="web-design/index.html">Web Design</a> 
+      <a href="about.html" style="flex: 0 0 100%; text-align: center;">About Me</a>
+    </nav>  
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

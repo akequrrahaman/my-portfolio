@@ -1,0 +1,38 @@
+body.civil{display:block;padding:80px 20px 40px;--edge:color-mix(in srgb,var(--accent) 25%,transparent)}
+.civil .wrap{max-width:960px;margin:0 auto}
+.back{position:fixed;top:30px;left:20px;color:var(--text);text-decoration:none;z-index:2}
+.civil h2{font-weight:600;margin:48px 0 16px}
+.civil h2 small{display:block;font-size:.85rem;font-weight:300;color:var(--muted)}
+.civil h3{font-size:1.05rem;margin-bottom:8px}
+.tabs{display:flex;justify-content:center;gap:8px;margin:32px 0}
+.tabs button,.btn{font:inherit;padding:10px 22px;border-radius:30px;border:1px solid var(--edge);background:var(--bg);color:var(--text);cursor:pointer;transition:.3s}
+.tabs button.on,.btn{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:inline-block;text-decoration:none;margin-top:16px}
+.btn:hover{transform:translateY(-2px)}
+.panel{display:none}
+.panel.on{display:block;animation:appear .5s ease}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.grid.two{grid-template-columns:repeat(2,1fr);align-items:start}
+.card{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:18px;transition:transform .3s}
+.grid:not(.two) .card:hover{transform:translateY(-4px)}
+.card p{color:var(--muted);margin:4px 0}
+.scroll{overflow-x:auto;background:var(--bg)}
+.civil table{width:100%;min-width:600px;border-collapse:collapse;font-size:.9rem}
+.civil th,.civil td{border:1px solid var(--edge);padding:10px;text-align:left}
+.hide{filter:blur(5px);user-select:none}
+.draw{width:100%;fill:none;stroke:var(--accent);stroke-width:1.5}
+.draw text{fill:var(--text);stroke:none;font-size:12px}
+.civil i{display:block;height:6px;width:var(--w);background:var(--accent);border-radius:6px;margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;border-bottom:3px solid var(--accent);padding:10px 14px;background:var(--bg)}
+.flow li::before{content:counter(s) ". "}
+.civil label{display:block;margin-bottom:14px}
+.civil input,.civil select{display:block;width:100%;margin-top:6px;padding:10px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:8px}
+.big{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:600;color:var(--accent)}
+#bars{margin:18px 0}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px}
+.cta{margin-top:24px}
+#contact{margin-top:40px}
+#contact a:not(.btn){color:var(--accent)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}

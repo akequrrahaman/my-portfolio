@@ -1,0 +1,193 @@
+/* ===== COLORS: change them here ===== */
+:root {
+  --bg: #ffffff;
+  --text: #14213d;
+  --muted: #5c677d;
+  --line: #dde2ea;
+  --accent: #674009;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #271702;
+  --text: #eef2f8;
+  --muted: #9ba8bd;
+  --line: #ffd0af;
+  --accent: #fbca6f;
+  color-scheme: dark;
+}
+
+/* ===== PAGE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Outfit", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 80px 20px 40px;
+  text-align: center;
+  transition: background .3s, color .3s;
+}
+
+main { width: 100%; max-width: 760px; }
+
+#themeBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color .3s, background .3s, border-color .3s, transform .3s;
+}
+#themeBtn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+#themeBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme-icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.sun,
+.moon {
+  transform-origin: 12px 12px;
+  transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.5);
+}
+.moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+:root[data-theme="dark"] .theme-icon {
+  transform: rotate(90deg);
+}
+:root[data-theme="dark"] .sun {
+  opacity: 1;
+  transform: rotate(90deg) scale(1);
+}
+:root[data-theme="dark"] .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(.5);
+}
+
+/* ===== PHOTO (with drawing-style corner marks) ===== */
+.photo {
+  --size: 190px;   /* photo size */
+  width: var(--size);
+  height: var(--size);
+  margin: 0 auto 36px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: appear .8s ease both;
+}
+.photo img, .initials {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: 300;
+  border: 1px solid var(--line);
+}
+.photo::before, .photo::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--accent);
+  transition: .3s;
+}
+.photo::before { top: -12px; left: -12px; border-right: 0; border-bottom: 0; }
+.photo::after  { bottom: -12px; right: -12px; border-left: 0; border-top: 0; }
+.photo:hover::before { top: -18px; left: -18px; }
+.photo:hover::after  { bottom: -18px; right: -18px; }
+
+/* ===== TEXT ===== */
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight: 600;
+  animation: appear .8s .15s ease both;
+}
+.intro {
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 8px;
+  animation: appear .8s .25s ease both;
+}
+
+/* ===== TABS ===== */
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+  animation: appear .8s .35s ease both;
+}
+nav a {
+  position: relative;
+  padding: 20px 40px;
+  color: var(--text);
+  text-decoration: none;
+  transition: color .25s;
+}
+/* blue line that slides across on hover */
+nav a::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .3s;
+}
+nav a:hover, nav a:focus-visible { color: var(--accent); }
+nav a:hover::before, nav a:focus-visible::before { transform: scaleX(1); }
+
+#message { color: var(--muted); min-height: 24px; margin-top: 12px; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== ANIMATION ===== */
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
